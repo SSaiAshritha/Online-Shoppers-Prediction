@@ -43,16 +43,24 @@ The trained model is stored in the outputs folder as best_model.joblib.
 - Purchase probability prediction
 - Purchase likelihood result
 
+
 ## Application Screenshots
 
-### Home Page
-![Home Page](Screenshots/home_page/your-image-name.png)
+### 1. Home Page
+![Home Page](Screenshots/home_page/Screenshot%202026-12-31%20174905.png)
 
-### Purchase Likely
-![Purchase Likely](Screenshots/purchase_likely/your-image-name.png)
+### 2. Purchase Likely Prediction
+![Purchase Likely](Screenshots/purchase_likely/Screenshot%202026-12-31%20175317.png)
 
-### Purchase Unlikely
-![Purchase Unlikely](Screenshots/purchase_unlikely/your-image-name.png)
+### 3. Purchase Unlikely Prediction
+![Purchase Unlikely](Screenshots/purchase_unlikely/Screenshot%202026-12-31%20175557.png)
 
-### Average Shopping Behaviour
-![Average Test](Screenshots/average_test/your-image-name.png)
+### 4. Average Shopping Behaviour
+![Average Test](Screenshots/average_test/Screenshot%202026-12-31%20180058.png)
+
+## Future Enhancements
+- Improve prediction performance through model tuning.
+- Add more interactive visualisations.
+- Deploy the application online.
+- Enhance the user interface.
+
