@@ -41,6 +41,9 @@ The input features include:
 - Region
 - Visitor Type
 - Weekend
+- Month
+- Browser
+- Traffic Type
 
 These features are used by the trained Machine Learning model to generate purchase predictions.
 
@@ -180,9 +183,9 @@ The web application was tested using different customer browsing behaviours.
 
 | Test Case | Purchase Probability | Prediction |
 |---|---:|---|
-| Test 1 – High Engagement | 65.49% | Purchase Likely |
-| Test 2 – Low Engagement | 2.01% | Purchase Unlikely |
-| Test 3 – Average Behaviour | To be updated | To be updated |
+| Test 1 – High Engagement | 68.54% | Purchase Likely |
+| Test 2 – Low Engagement | 1.74% | Purchase Unlikely |
+| Test 3 – Average Behaviour | 52.19% | Purchase Likely |
 
 The results demonstrate that the application generates purchase probabilities for different customer input combinations.
 
