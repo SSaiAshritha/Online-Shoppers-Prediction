@@ -1,7 +1,9 @@
-pandas
+
+Flask>=3.0,<4.0
+pandas>=2.0
 numpy
 matplotlib
 seaborn
-scikit-learn
-joblib
+scikit-learn>=1.3
+joblib>=1.3
 jupyter

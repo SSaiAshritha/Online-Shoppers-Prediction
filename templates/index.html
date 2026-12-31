@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopper Intent | Purchase Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>Shopper<span class="brand-light">Intent</span></span></a>
+      <span class="top-tag">MACHINE LEARNING DEMO</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse"></span> ONLINE SHOPPING ANALYTICS</div>
+        <h1>Will this visitor<br><em>make a purchase?</em></h1>
+        <p class="intro">Enter a visitor session's activity details. Our machine learning model will estimate the likelihood of a purchase.</p>
+        <div class="hero-meta"><span>17 session attributes</span><i></i><span>Random Forest model</span><i></i><span>UCI dataset</span></div>
+      </section>
+
+      {% if not model_ready %}
+      <div class="notice"><strong>Model not connected yet.</strong> {{ model_error }} Copy your trained <code>best_model.joblib</code> into this app's <code>outputs</code> folder.</div>
+      {% endif %}
+
+      <section class="workspace">
+        <form id="prediction-form">
+          <div class="form-heading">
+            <div><span class="section-kicker">SESSION INPUT</span><h2>Visitor behaviour</h2></div>
+            <button type="button" class="reset-btn" id="reset-btn">Reset values ↺</button>
+          </div>
+
+          <div class="group">
+            <div class="group-title"><span class="number">01</span><div><h3>Page activity</h3><p>Pages visited and time spent browsing</p></div></div>
+            <div class="fields">
+              <label>Administrative pages<input name="Administrative" type="number" min="0" step="1" value="2" required></label>
+              <label>Administrative duration (sec)<input name="Administrative_Duration" type="number" min="0" step="any" value="30" required></label>
+              <label>Informational pages<input name="Informational" type="number" min="0" step="1" value="1" required></label>
+              <label>Informational duration (sec)<input name="Informational_Duration" type="number" min="0" step="any" value="15" required></label>
+              <label>Product-related pages<input name="ProductRelated" type="number" min="0" step="1" value="20" required></label>
+              <label>Product-related duration (sec)<input name="ProductRelated_Duration" type="number" min="0" step="any" value="600" required></label>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-title"><span class="number">02</span><div><h3>Engagement metrics</h3><p>Rates and page value indicators</p></div></div>
+            <div class="fields">
+              <label>Bounce rate<input name="BounceRates" type="number" min="0" max="1" step="any" value="0.02" required><small>Usually between 0 and 1</small></label>
+              <label>Exit rate<input name="ExitRates" type="number" min="0" max="1" step="any" value="0.04" required><small>Usually between 0 and 1</small></label>
+              <label>Page value<input name="PageValues" type="number" min="0" step="any" value="15" required></label>
+              <label>Special day proximity<input name="SpecialDay" type="number" min="0" max="1" step="any" value="0" required><small>Usually between 0 and 1</small></label>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-title"><span class="number">03</span><div><h3>Visitor context</h3><p>When and how the visitor arrived</p></div></div>
+            <div class="fields">
+              <label>Month<select name="Month"><option>Feb</option><option>Mar</option><option>May</option><option>June</option><option>Jul</option><option>Aug</option><option>Sep</option><option>Oct</option><option>Nov</option><option>Dec</option></select></label>
+              <label>Operating system<input name="OperatingSystems" type="number" min="1" max="8" value="2" required></label>
+              <label>Browser<input name="Browser" type="number" min="1" max="13" value="2" required></label>
+              <label>Region<input name="Region" type="number" min="1" max="9" value="1" required></label>
+              <label>Traffic type<input name="TrafficType" type="number" min="1" max="20" value="2" required></label>
+              <label>Visitor type<select name="VisitorType"><option>Returning_Visitor</option><option>New_Visitor</option><option>Other</option></select></label>
+              <label>Weekend visit<select name="Weekend"><option value="False">No</option><option value="True">Yes</option></select></label>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <p><span class="lock">✓</span> Session data is processed locally by this demo app.</p>
+            <button class="predict-btn" type="submit">Predict purchase likelihood <span>↗</span></button>
+          </div>
+        </form>
+
+        <aside class="result-panel" id="result-panel">
+          <div class="result-top"><span class="section-kicker">PREDICTION RESULT</span><span class="live-dot">● MODEL READY</span></div>
+          <div class="result-empty" id="result-empty">
+            <div class="chart-icon"><span></span><span></span><span></span><span></span><span></span></div>
+            <h3>Your result will appear here</h3>
+            <p>Fill in the visitor session details and select <b>Predict purchase likelihood</b>.</p>
+          </div>
+          <div class="result-content" id="result-content" hidden>
+            <div class="result-symbol" id="result-symbol">↗</div>
+            <div class="result-label" id="result-label">Purchase likely</div>
+            <p class="result-message" id="result-message"></p>
+            <div class="probability-head"><span>Purchase probability</span><strong id="probability-text">0%</strong></div>
+            <div class="meter"><div id="meter-fill"></div></div>
+            <div class="meter-scale"><span>0%</span><span>100%</span></div>
+            <div class="result-foot">Prediction generated by your trained classification pipeline.</div>
+          </div>
+          <div class="loading" id="loading" hidden><div class="spinner"></div><span>Analysing session...</span></div>
+          <div class="error" id="error" hidden></div>
+        </aside>
+      </section>
+
+      <section class="info-strip"><div><span class="info-icon">◎</span><p><b>What this does</b><br>Classifies a browsing session as likely or unlikely to result in a purchase.</p></div><div><span class="info-icon">⌁</span><p><b>Model output</b><br>Prediction class and estimated purchase probability.</p></div><div><span class="info-icon">◇</span><p><b>For demonstration</b><br>Predictions are estimates, not guarantees of customer behaviour.</p></div></section>
+    </main>
+    <footer>SHOPPER INTENT <span>·</span> ONLINE SHOPPING PURCHASE PREDICTION <span>·</span> MACHINE LEARNING PROJECT</footer>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
