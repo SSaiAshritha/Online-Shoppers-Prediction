@@ -60,6 +60,7 @@ These features are used by the trained Machine Learning model to generate purcha
 ## Project Structure
 
 ```text
+
 Online-Shoppers-Prediction/
 │
 ├── app.py
@@ -68,7 +69,20 @@ Online-Shoppers-Prediction/
 ├── .gitignore
 │
 ├── outputs/
-│   └── best_model.joblib
+│   ├── best_model.joblib
+│   ├── best_model_name.txt
+│   └── visualizations/
+│       ├── confusion_matrix.png
+│       ├── correlation_heatmap.png
+│       ├── feature_importance.png
+│       └── target_distribution.png
+│
+├── report/
+│   ├── best_model_classification_report.csv
+│   ├── dataset_summary.json
+│   ├── feature_importance.csv
+│   ├── model_comparison.csv
+│   └── REPORT_TEMPLATE.md
 │
 ├── templates/
 │   └── index.html
@@ -141,6 +155,37 @@ The trained Machine Learning model is stored in the outputs folder as:
 `best_model.joblib`
 
 The Flask backend loads this trained model and uses the customer browsing information entered through the web interface to generate predictions.
+
+
+## Model Analysis and Visualizations
+
+The dataset and trained Machine Learning model were analysed using different visualizations to understand customer purchasing behaviour and evaluate model performance.
+
+### 1. Target Distribution
+
+This visualization shows the distribution of purchase and non-purchase sessions in the dataset.
+
+![Target Distribution](outputs/visualizations/target_distribution.png)
+
+### 2. Correlation Heatmap
+
+The correlation heatmap represents the relationships between numerical features and helps identify correlations among customer browsing behaviour attributes.
+
+![Correlation Heatmap](outputs/visualizations/correlation_heatmap.png)
+
+### 3. Feature Importance
+
+Feature importance identifies the most influential attributes used by the Random Forest model to predict customer purchasing behaviour.
+
+The PageValues feature has the highest importance, followed by ExitRates and ProductRelated_Duration.
+
+![Feature Importance](outputs/visualizations/feature_importance.png)
+
+### 4. Confusion Matrix
+
+The confusion matrix evaluates the classification performance of the Random Forest model by comparing actual and predicted purchase outcomes.
+
+![Confusion Matrix](outputs/visualizations/confusion_matrix.png)
 
 ## Features
 
