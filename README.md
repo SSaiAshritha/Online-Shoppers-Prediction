@@ -42,3 +42,17 @@ The trained model is stored in the outputs folder as best_model.joblib.
 - Customer browsing input fields
 - Purchase probability prediction
 - Purchase likelihood result
+
+## Application Screenshots
+
+### Home Page
+![Home Page](Screenshots/home_page/your-image-name.png)
+
+### Purchase Likely
+![Purchase Likely](Screenshots/purchase_likely/your-image-name.png)
+
+### Purchase Unlikely
+![Purchase Unlikely](Screenshots/purchase_unlikely/your-image-name.png)
+
+### Average Shopping Behaviour
+![Average Test](Screenshots/average_test/your-image-name.png)
