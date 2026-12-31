@@ -1,0 +1,16 @@
+feature,importance
+numeric__PageValues,0.42472080609184576
+numeric__ExitRates,0.08853986243446552
+numeric__ProductRelated_Duration,0.08248551726634676
+numeric__ProductRelated,0.06236531576175578
+numeric__BounceRates,0.05082280638588959
+numeric__Administrative_Duration,0.0461323405357647
+numeric__Administrative,0.03700403687751314
+categorical__Month_Nov,0.03222610150416506
+numeric__TrafficType,0.023651534725431026
+numeric__Region,0.02217725904066032
+numeric__Informational_Duration,0.018643791321416168
+categorical__Month_May,0.01335570202795114
+numeric__Browser,0.01258840296426711
+numeric__Informational,0.012357477194333463
+numeric__OperatingSystems,0.012060602120658372
